@@ -52,12 +52,12 @@ name = "app"
 type = "binary"
 source = "src/app"
 include_paths = ["src/app/include"]                        # only the "app" unit will include these headers
-additional_compiler_args = "-O2"                           # compiler optimisations
+additional_compiler_args = "-O2"                           # compiler optimizations
 ```
 
 ## Unit Configuration
 
-Each [[Unit]] defines a build target — either a binary or a static library. Units are similar to projects in Visual Studio.
+Each Unit defines a build target - either a binary or a library. Units are similar to projects in Visual Studio.
 
 
 | Field                       | Type                        | Required | Default Value       | Description |
@@ -98,4 +98,4 @@ my_project/
 
 ---
 
-Use this page as a reference while configuring your Copper-based projects. For practical setup guidance, see the Getting Started page.
+Use this page as a reference while configuring your Copper-based projects. For practical setup guidance, see the [[Getting Started]] page.
