@@ -36,15 +36,15 @@ The project section defines settings that apply to the entire build, including c
 Each Unit defines a build target - either a binary or a library. Units are similar to projects in Visual Studio.
 
 
-| Field                       | Type                        | Required | Default Value       | Description |
-|-----------------------------|-----------------------------|----------|---------------------|-------------|
-| name                        | string                      | yes      | -                   | Name of the unit (must be unique)
-| type                        | "binary" / "static-library" | yes      | -                   | Type of target to build
-| source                      | string                      | yes      | -                   | Path to the unit's source directory. All source files will be compiled from here
-| output-directory            | string                      | no       | project default     | Overrides the default binary/library path for this unit
-| intermediate-directory      | string                      | no       | project default     | Overrides the default object file path for this unit
-| include-paths               | array of string             | no       | -                   | Additional include paths for this unit
-| additional-compiler-args    | string                      | no       | -                   | Per-unit additional compiler flags
+| Field                       | Type                            | Required | Default Value       | Description |
+|-----------------------------|---------------------------------|----------|---------------------|-------------|
+| `name`                      | `string`                        | yes      | -                   | Name of the unit (must be unique)
+| `type`                      | `"binary"` / `"static-library"` | yes      | -                   | Type of target to build
+| `source`                    | `string`                        | yes      | -                   | Path to the unit's source directory. All source files will be compiled from here
+| `output-directory`          | `string`                        | no       | project default     | Overrides the default binary/library path for this unit
+| `intermediate-directory`    | `string`                        | no       | project default     | Overrides the default object file path for this unit
+| `include-paths`             | `array of string`               | no       | -                   | Additional include paths for this unit
+| `additional-compiler-args`  | `string`                        | no       | -                   | Per-unit additional compiler flags
 
 ## Behavior Defaults: 
 
