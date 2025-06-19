@@ -23,37 +23,13 @@ The project section defines settings that apply to the entire build, including c
 | `name`                      | `string`            | yes      | -                   | Name of the project |
 | `language`                  | `"c"` / `"c++"`     | yes      | -                   | Primary language of the project |
 | `compiler`                  | `string`            | yes      | -                   | Name of the compiler to use (`"gcc"`, `"msvc"`, etc) |
-| `default_build_directory`   | `string`            | no       | `"build"`           | Base directory for all unit output |
-| `default_binary_directory`  | `string`            | no       | `"bin"`             | Directory for final binaries (executables) |
-| `default_library_directory` | `string`            | no       | `"lib"`             | Directory for static libraries |
-| `default_object_directory`  | `string`            | no       | `"obj"`             | Directory for intermediate object files |
-| `global_include_paths`      | `array of string`   | no       | -                   | Additional include paths shared across all units |
-| `global_additional_compiler_args` | `string`      | no       | -                   | Global extra compiler flags |
+| `default-build-directory`   | `string`            | no       | `"build"`           | Base directory for all unit output |
+| `default-binary-directory`  | `string`            | no       | `"bin"`             | Directory for final binaries (executables) |
+| `default-library-directory` | `string`            | no       | `"lib"`             | Directory for static libraries |
+| `default-object-directory`  | `string`            | no       | `"obj"`             | Directory for intermediate object files |
+| `global-include-paths`      | `array of string`   | no       | -                   | Additional include paths shared across all units |
+| `global-additional-compiler_args` | `string`      | no       | -                   | Global extra compiler flags |
 | `Unit`                      | `array of object`   | yes      | -                   | List of project units (see below) |
-
-### Example
-
-```toml
-[project]
-name = "my_project"
-language = "c++"
-compiler = "g++"                                           # gcc can also be used for c++ projects
-default_binary_directory = "binary"                        # overrides default "bin" name
-global_include_paths = ["src/include"]
-global_additional_compiler_args = "-Wall -Wextra"          # compiler warnings
-
-[[unit]]
-name = "core"
-type = "static-library"
-source = "src/core"                                        # directory of the unit's source code
-
-[[unit]]
-name = "app"
-type = "binary"
-source = "src/app"
-include_paths = ["src/app/include"]                        # only the "app" unit will include these headers
-additional_compiler_args = "-O2"                           # compiler optimizations
-```
 
 ## Unit Configuration
 
@@ -65,10 +41,10 @@ Each Unit defines a build target - either a binary or a library. Units are simil
 | name                        | string                      | yes      | -                   | Name of the unit (must be unique)
 | type                        | "binary" / "static-library" | yes      | -                   | Type of target to build
 | source                      | string                      | yes      | -                   | Path to the unit's source directory. All source files will be compiled from here
-| output_directory            | string                      | no       | project default     | Overrides the default binary/library path for this unit
-| intermediate_directory      | string                      | no       | project default     | Overrides the default object file path for this unit
-| include_paths               | array of string             | no       | -                   | Additional include paths for this unit
-| additional_compiler_args    | string                      | no       | -                   | Per-unit additional compiler flags
+| output-directory            | string                      | no       | project default     | Overrides the default binary/library path for this unit
+| intermediate-directory      | string                      | no       | project default     | Overrides the default object file path for this unit
+| include-paths               | array of string             | no       | -                   | Additional include paths for this unit
+| additional-compiler-args    | string                      | no       | -                   | Per-unit additional compiler flags
 
 ## Behavior Defaults: 
 
@@ -76,24 +52,52 @@ Each Unit defines a build target - either a binary or a library. Units are simil
 - Unit-specific values for `include_paths` and `additional_compiler_args` are added on top of global values instead of replacing them
 - All source files (`.c`, `.cpp`, etc) are automatically collected from the unit's source directory recursively
 
+## Example `copper.toml`
+
+An example of properly configured copper project
+
+```toml
+[project]
+name = "my_project"
+language = "c++"
+compiler = "g++"                                           # Optionally gcc can also be used for c++ projects
+default-binary-directory = "binary"                        # Overrides default "bin" name
+global-include-paths = ["src/include"]
+global-additional-compiler-args = "-Wall -Wextra"          # Enable compiler warnings for the whole project
+
+[[Unit]]
+name = "core"
+type = "static-library"                                    # Will compile into a .lib file (if on Windows)
+source = "src/core"                                        # Directory of the unit's source code (*.cpp files)
+
+[[Unit]]
+name = "app"
+type = "binary"
+source = "src/app"
+include-paths = ["src/app/include"]                        # Only the 'app' unit will include these headers
+additional-compiler-args = "-O3"                           # Enable compiler optimizations for this unit
+```
+
 ## Example project structure
+
+This is just an example of how your project could be structured
 
 ```
 my_project/
 │
-|-- copper.toml
+|-- copper.toml         # Configuration file on the project's root level
 |-- src/
-|   |-- include/
+|   |-- include/        # Project-wide include paths
 │   |-- core/
-|   |   |-- include/
-│   │   |-- *.c
+|   |   |-- include/    # Include paths for the 'core' unit
+│   │   |-- *.cpp       # Source files for the 'core' unit
 │   |-- app/
-|   |   |-- include/
-│       |-- *.c
+|   |   |-- include/    # Include paths for the 'app' unit
+│   |   |-- *.cpp       # Source files for the 'core' unit
 |-- build/
-    |-- bin/
-    |-- lib/
-    |-- obj/
+|   |-- bin/            # Binary output
+|   |-- lib/            # Library output
+|   |-- obj/            # Temp object files
 ```
 
 ---
