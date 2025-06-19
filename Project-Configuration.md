@@ -1,4 +1,4 @@
-# `copper.toml` Reference
+# About
 
 Copper uses a single configuration file named `copper.toml` to define how your C/C++ project is structured and built. This file includes global project settings as well as per-unit (executable or library) configuration. This page describes all available options in that file. 
 
@@ -13,6 +13,8 @@ TOML (Tom's Obvious Minimal Language) is a configuration file format that's easy
 You can learn more about TOML at the [official website](https://toml.io).
 
 ---
+
+# `copper.toml` Reference
 
 ## Global Project Configuration
 
@@ -51,6 +53,8 @@ Each Unit defines a build target - either a binary or a library. Units are simil
 - If a unit omits `output_directory` or `intermediate_directory` Copper will generate the path using the project's set default values
 - Unit-specific values for `include_paths` and `additional_compiler_args` are added on top of global values instead of replacing them
 - All source files (`.c`, `.cpp`, etc) are automatically collected from the unit's source directory recursively
+
+# Examples
 
 ## Example `copper.toml`
 
