@@ -1,20 +1,20 @@
 # About
 
-Copper uses a single configuration file named `copper.toml` to define how your C/C++ project is structured and built. This file includes global project settings as well as per-unit (executable or library) configuration. This page describes all available options in that file. 
+Copper uses a single configuration file named `copper.yaml` to define how your C/C++ project is structured and built. This file includes global project settings as well as per-unit (executable or library) configuration. This page describes all available options in that file. 
 
 A Copper project consists of two main sections:
 - **Project**: Global settings for the whole project
 - **Unit**: One or more buildable units (executables, libraries, etc)
 
-## About TOML
+## About YAML
 
-TOML (Tom's Obvious Minimal Language) is a configuration file format that's easy to read and write due to its simplicity and clear semantics. Copper uses this file format to define its project configuration.
+YAML is a human-friendly data serialization language for all programming languages. It's easy to read and write due to its simplicity and clear semantics. Copper uses this file format to define its project configuration.
 
-You can learn more about TOML at the [official website](https://toml.io).
+You can learn more about YAML at the [official website](https://yaml.org/).
 
 ---
 
-# `copper.toml` Reference
+# `copper.yaml` Reference
 
 ## Global Project Configuration
 
@@ -24,7 +24,7 @@ The project section defines settings that apply to the entire build, including c
 |-----------------------------|---------------------|----------|---------------------|-------------|
 | `name`                      | `string`            | yes      | -                   | Name of the project |
 | `language`                  | `"c"` / `"c++"`     | yes      | -                   | Primary language of the project |
-| `compiler`                  | `string`            | yes      | -                   | Name of the compiler to use (`"gcc"`, `"msvc"`, etc) |
+| `compiler`                  | `"gcc"` / `"g++"` / `"msvc"` / `"clang"` | yes | -   | Name of the compiler to use |
 | `default-build-directory`   | `string`            | no       | `"build"`           | Base directory for all unit output |
 | `default-binary-directory`  | `string`            | no       | `"bin"`             | Directory for final binaries (executables) |
 | `default-library-directory` | `string`            | no       | `"lib"`             | Directory for static libraries |
@@ -60,26 +60,28 @@ Each Unit defines a build target - either a binary or a library. Units are simil
 
 An example of properly configured copper project
 
-```toml
-[project]
-name = "my_project"
-language = "c++"
-compiler = "g++"                                           # Optionally gcc can also be used for c++ projects
-default-binary-directory = "binary"                        # Overrides default "bin" name
-global-include-paths = ["src/include"]
-global-additional-compiler-args = "-Wall -Wextra"          # Enable compiler warnings for the whole project
+```yaml
+name: my_project
+language: c++                                              # Optionally gcc can also be used for c++ projects
+compiler: g++
 
-[[Unit]]
-name = "core"
-type = "static-library"                                    # Will compile into a .lib file (if on Windows)
-source = "src/core"                                        # Directory of the unit's source code (*.cpp files)
+default-binary-directory: binary                           # Overrides default "bin" name
 
-[[Unit]]
-name = "app"
-type = "binary"
-source = "src/app"
-include-paths = ["src/app/include"]                        # Only the 'app' unit will include these headers
-additional-compiler-args = "-O3"                           # Enable compiler optimizations for this unit
+global-include-paths:
+  - src/include
+global-additional-compiler-args: -Wall -Wextra             # Enable compiler warnings for the whole project
+
+units:
+  - name: core
+    type: static-library                                   # Will compile into .lib (on windows) or .a (on unix) file
+    source: src/core                                       # Directory of the unit's source code (*.cpp files)
+
+  - name: core
+    type: binary
+    source: src/app
+    include-paths:                                         # Only the 'app' unit will include these headers
+      - src/app/include
+    additional-compiler-args: -O3                          # Enable compiler optimizations for this unit
 ```
 
 ## Example project structure
@@ -89,7 +91,7 @@ This is just an example of how your project could be structured
 ```
 my_project/
 │
-|-- copper.toml         # Configuration file on the project's root level
+|-- copper.yaml         # Configuration file on the project's root level
 |-- src/
 |   |-- include/        # Project-wide include paths
 │   |-- core/
