@@ -31,7 +31,7 @@ The project section defines settings that apply to the entire build, including c
 | `default-object-directory`  | `string`            | no       | `"obj"`             | Directory for intermediate object files |
 | `global-include-paths`      | `array of string`   | no       | -                   | Additional include paths shared across all units |
 | `global-additional-compiler_args` | `string`      | no       | -                   | Global extra compiler flags |
-| `Unit`                      | `array of object`   | yes      | -                   | List of project units (see below) |
+| `units`                     | `array of object`   | yes      | -                   | List of project units (see below) |
 
 ## Unit Configuration
 
